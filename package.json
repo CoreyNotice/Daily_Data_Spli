@@ -1,0 +1,72 @@
+{
+  "name": "daily_data_spli",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"npm run start-react\" \"npm run start-backend\" \"npm run start-electron\"",
+    "start-react": "cd frontend/daily_data_split && npm start",
+    "start-backend": "cd backend && node server.mjs",
+    "start-electron": "wait-on http://localhost:3000 && electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "make:linux": "electron-builder --linux",
+    "make:macos": "electron-builder --mac",
+    "make:win": "electron-builder --win --x64"
+  },
+ 
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "productName": "daily_data_spli",
+    "appId": "com.DOE.daily_data_spli",
+    "files": [
+      "frontend/**/*",
+      "utils/**/*",
+      "splash.html",
+      "splash.css",
+      "main.js"
+    ],
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 810,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "icon": "frontend/daily_data_split/public/tray_icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm",
+        "AppImage"
+      ],
+      "category": "Development"
+    }
+  },
+  "bugs": {
+    "url": "https://github.com/CoreyNotice/Daily_Data_Spli/issues"
+  },
+  "homepage": "https://github.com/CoreyNotice/Daily_Data_Spli#readme",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^36.2.1",
+    "wait-on": "^8.0.3",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    
+  }
+}
